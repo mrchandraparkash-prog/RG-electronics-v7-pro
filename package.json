@@ -5,15 +5,16 @@
   "description": "LED TV Repair Pro Suite",
   "main": "index.js",
   "dependencies": {
-    "cordova-android": "^12.0.1",
-    "cordova-plugin-bluetooth-serial": "^0.4.7",
-    "cordovarduino": "^0.0.12"
+    "cordova-plugin-bluetooth-serial": "*",
+    "cordovarduino": "*"
   },
   "cordova": {
     "plugins": {
       "cordova-plugin-bluetooth-serial": {},
       "cordovarduino": {}
     },
-    "platforms": ["android"]
+    "platforms": [
+      "android"
+    ]
   }
 }
