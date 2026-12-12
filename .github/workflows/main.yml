@@ -1,0 +1,42 @@
+name: Build Native OTG & BT APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Cordova & Build APK
+        run: |
+          npm install -g cordova
+          npm install
+          cordova platform add android --no-fetch || true
+          cordova plugin add cordova-plugin-bluetooth-serial
+          cordova plugin add cordovarduino
+          cordova build android
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: RG-Electronics-Native-Pro-APK
+          path: platforms/android/app/build/outputs/apk/debug/app-debug.apk
