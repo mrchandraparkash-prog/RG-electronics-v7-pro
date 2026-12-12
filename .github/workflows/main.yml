@@ -23,9 +23,6 @@ jobs:
           distribution: 'temurin'
           java-version: '11'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Build Cordova Android APK
         run: |
           npm install -g cordova@11
@@ -40,3 +37,4 @@ jobs:
         with:
           name: RG-Electronics-Native-Pro-APK
           path: platforms/android/app/build/outputs/apk/debug/app-debug.apk
+
