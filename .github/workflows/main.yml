@@ -17,20 +17,20 @@ jobs:
         with:
           node-version: '18'
 
-      - name: Setup Java 17
+      - name: Setup Java 11
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '11'
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install Cordova & Build APK
+      - name: Build Cordova Android APK
         run: |
-          npm install -g cordova
-          npm install
-          cordova platform add android --no-fetch || true
+          npm install -g cordova@11
+          mkdir -p platforms plugins
+          cordova platform add android@10.1.2
           cordova plugin add cordova-plugin-bluetooth-serial
           cordova plugin add cordovarduino
           cordova build android
