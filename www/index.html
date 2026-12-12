@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RADHE GOVIND ELECTRONICS v7.0 PRO</title>
+<script src="cordova.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
+body{background:#0b101d;color:#f1f5f9;padding:10px;max-width:600px;margin:0 auto}
+.hdr{background:#111827;border:2px solid #f59e0b;border-radius:12px;padding:12px;text-align:center;margin-bottom:10px}
+.hdr h1{color:#fbbf24;font-size:1.2rem;font-weight:900}
+.hdr p{color:#93c5fd;font-size:0.75rem;font-weight:700;margin-top:4px}
+.box{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:10px;margin-bottom:10px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.qb{border:none;border-radius:8px;padding:10px 2px;color:#fff;font-size:0.68rem;font-weight:800;text-align:center}
+.r1{background:#dc2626}.b1{background:#2563eb}.p1{background:#db2777}.v1{background:#7c3aed}.t1{background:#0d9488}
+.cg{display:grid;grid-template-columns:1fr 1.15fr 1.25fr 1.15fr;gap:6px;margin-bottom:8px}
+select,.cb{border-radius:8px;padding:10px 4px;font-size:0.76rem;font-weight:800;border:none;text-align:center}
+select{background:#1e293b;color:#fff;border:1px solid #334155}
+.otg{background:#16a34a;color:#fff}.ble{background:#0284c7;color:#fff}.brk{background:#d97706;color:#fff}.brk.on{background:#dc2626}
+.st{border:1px dashed #10b981;border-radius:6px;padding:5px;font-size:0.68rem;color:#34d399;text-align:center;font-weight:700;margin-bottom:8px}
+.chb{background:#1e293b;border:1px solid #334155;color:#94a3b8;padding:7px 2px;border-radius:6px;font-size:0.66rem;font-weight:800}
+.chb.act{background:#f59e0b;color:#000}
+.tit{display:flex;justify-content:space-between;font-size:0.74rem;font-weight:800;color:#38bdf8;border-bottom:1px solid #1f2937;padding-bottom:5px;margin-bottom:8px}
+.rem{background:#f8fafc;color:#0f172a;border-radius:14px;padding:10px;margin-bottom:10px;border:2px solid #cbd5e1}
+.psel{width:100%;background:#e2e8f0;color:#0f172a;border:1px solid #94a3b8;border-radius:8px;padding:6px;font-size:0.74rem;font-weight:700;margin-bottom:8px;text-align:left}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}
+.rk{background:#e2e8f0;border:1px solid #cbd5e1;color:#0f172a;padding:9px 2px;border-radius:8px;font-size:0.74rem;font-weight:800}
+.rk:active{background:#94a3b8}
+.pwr{background:#ef4444;color:#fff}.srv{background:#fef3c7;color:#b45309}
+.dp{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:8px;align-items:center;margin:8px 0}
+.rck{background:#e2e8f0;border:1px solid #cbd5e1;border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
+.rck button{background:none;border:none;padding:9px 0;font-weight:900;font-size:0.85rem;color:#0f172a}
+.rck span{background:#f1f5f9;text-align:center;font-size:0.62rem;font-weight:800;color:#475569;padding:2px 0}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#e2e8f0;padding:6px;border-radius:50%;border:1px solid #cbd5e1}
+.pad button{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:8px 0;font-weight:900;color:#0f172a}
+.pad .ok{background:#0284c7;color:#fff;border-radius:50%}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tb{background:#1e293b;border:1px solid #334155;color:#f8fafc;padding:8px 2px;border-radius:6px;font-size:0.66rem;font-weight:700;text-align:center;line-height:1.2}
+.tb:active{background:#38bdf8;color:#000}
+.vg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.vb{background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:8px}
+.vt{display:flex;justify-content:space-between;font-size:0.7rem;font-weight:700;margin-bottom:5px}
+.vc{display:flex;justify-content:space-between;align-items:center;background:#1e293b;border-radius:6px;padding:3px}
+.vc button{background:#334155;color:#fff;border:none;width:30px;height:28px;border-radius:4px;font-weight:900}
+.vc span{font-family:monospace;font-size:0.86rem;font-weight:700;color:#38bdf8}
+.con{background:#030712;border:1px solid #1f2937;border-radius:8px;height:130px;overflow-y:auto;padding:8px;font-family:monospace;font-size:0.72rem;color:#4ade80;line-height:1.4;margin-bottom:8px;user-select:text}
+.cbar{display:flex;gap:6px}
+.cbar input{flex:1;background:#0f172a;border:1px solid #334155;color:#fff;padding:8px;border-radius:6px;font-family:monospace;font-size:0.76rem}
+.cbar button{background:#38bdf8;color:#000;border:none;padding:0 14px;border-radius:6px;font-weight:800}
+.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99;align-items:center;justify-content:center;padding:15px}
+.mbox{background:#111827;border:1px solid #fbbf24;border-radius:10px;padding:15px;max-width:380px;width:100%;font-size:0.78rem;line-height:1.5}
+.mbox button{margin-top:10px;width:100%;background:#dc2626;color:#fff;border:none;padding:8px;border-radius:6px;font-weight:800}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+<h1>⚡ RADHE GOVIND ELECTRONICS ⚡</h1>
+<p>📺 LED TV REPAIR PRO SUITE | v7.0 (NATIVE OTG + HC-05 BT)</p>
+</div>
+
+<div class="box">
+<div class="g5">
+<button class="qb r1" onclick="opM('emmc')">📍<br>eMMC TP</button>
+<button class="qb b1" onclick="opM('pin')">🔌<br>Pinout</button>
+<button class="qb p1" onclick="go('sRem')">📡<br>DIY IR</button>
+<button class="qb v1" onclick="go('sVlt')">⚡<br>VGH/VGL</button>
+<button class="qb t1" onclick="clr()">🧹<br>Clear</button>
+</div>
+</div>
+
+<div class="box">
+<div class="cg">
+<select id="bd"><option>115200</option><option>57600</option><option>38400</option><option>9600</option></select>
+<button class="cb otg" onclick="cOTG()">🔌 USB OTG</button>
+<button class="cb ble" onclick="cBT()">ᛒ Bluetooth</button>
+<button class="cb brk" id="bkB" onclick="tBrk()">Break: OFF</button>
+</div>
+<div class="st" id="stS">READY (NATIVE USB OTG + HC-05 / HM-10 BLUETOOTH)</div>
+<div class="g5">
+<button class="chb act" onclick="sCh(this,'MStar')">MStar</button>
+<button class="chb" onclick="sCh(this,'Amlogic')">Amlogic</button>
+<button class="chb" onclick="sCh(this,'MEDIATEK')">MEDIATEK</button>
+<button class="chb" onclick="sCh(this,'HISILICON')">HISILICON</button>
+<button class="chb" onclick="sCh(this,'REALTEK')">REALTEK</button>
+</div>
+</div>
+
+<div class="rem" id="sRem">
+<div style="display:flex;justify-content:space-between;font-size:0.7rem;font-weight:800;margin-bottom:6px">
+<span>📱 WHITE SMART TV REMOTE</span><span style="color:#15803d">● LIVE</span>
+</div>
+<select class="psel" id="irp">
+<option>Universal China / MStar (NEC 0x00FF)</option>
+<option>Sony Bravia (SIRC 12/15-Bit)</option>
+<option>Samsung Smart (NECx2 0x0707)</option>
+<option>LG webOS (NEC 0x20DF)</option>
+<option>Mi / Redmi / TCL Android UART</option>
+</select>
+<div class="g3">
+<button class="rk pwr" onclick="sKey('POWER','0x08')">⏻ POWER</button>
+<button class="rk" onclick="sKey('INPUT','0x0B')">📥 INPUT</button>
+<button class="rk" onclick="sKey('MUTE','0x09')">🔇 MUTE</button>
+<button class="rk srv" onclick="tx('SRV: MENU+1147')">🛠 M-1147</button>
+<button class="rk srv" onclick="tx('SRV: SOURCE+2580')">⚙ S-2580</button>
+<button class="rk" onclick="sKey('INFO','0x1F')">ℹ INFO</button>
+<button class="rk" onclick="sKey('1','0x01')">1</button>
+<button class="rk" onclick="sKey('2','0x02')">2</button>
+<button class="rk" onclick="sKey('3','0x03')">3</button>
+<button class="rk" onclick="sKey('4','0x04')">4</button>
+<button class="rk" onclick="sKey('5','0x05')">5</button>
+<button class="rk" onclick="sKey('6','0x06')">6</button>
+<button class="rk" onclick="sKey('7','0x07')">7</button>
+<button class="rk" onclick="sKey('8','0x08')">8</button>
+<button class="rk" onclick="sKey('9','0x09')">9</button>
+<button class="rk" onclick="sKey('MENU','0x43')">☰ MENU</button>
+<button class="rk" onclick="sKey('0','0x00')">0</button>
+<button class="rk" onclick="sKey('EXIT','0x5B')">✖ EXIT</button>
+</div>
+<div class="dp">
+<div class="rck"><button onclick="sKey('VOL+','0x02')">+</button><span>VOL</span><button onclick="sKey('VOL-','0x03')">−</button></div>
+<div class="pad">
+<div></div><button onclick="sKey('UP','0x40')">▲</button><div></div>
+<button onclick="sKey('LEFT','0x07')">◀</button><button class="ok" onclick="sKey('OK','0x44')">OK</button><button onclick="sKey('RIGHT','0x06')">▶</button>
+<div></div><button onclick="sKey('DOWN','0x41')">▼</button><div></div>
+</div>
+<div class="rck"><button onclick="sKey('CH+','0x00')">▲</button><span>CH</span><button onclick="sKey('CH-','0x01')">▼</button></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<button class="rk" onclick="sKey('HOME','0x7C')">🏠 HOME</button>
+<button class="rk" onclick="sKey('BACK','0x28')">↩ BACK</button>
+</div>
+</div>
+
+<div class="box">
+<div class="tit"><span>🔄 PANEL RESOLUTION & MIRROR</span><span id="cTag">MStar</span></div>
+<div class="g4" style="margin-bottom:6px">
+<button class="tb" onclick="pCmd('1080P')">🖥 FHD<br>1080P</button>
+<button class="tb" onclick="pCmd('768P')">📺 HD<br>768P</button>
+<button class="tb" onclick="pCmd('R180')">🔃 180°<br>ROTATE</button>
+<button class="tb" onclick="pCmd('R0')">🔄 0°<br>NORMAL</button>
+</div>
+<div class="g4">
+<button class="tb" onclick="pCmd('MON')">🪞 MIRROR<br>ON</button>
+<button class="tb" onclick="pCmd('MOFF')">🪞 MIRROR<br>OFF</button>
+<button class="tb" id="lvB" onclick="tLV()">🎨 JEIDA</button>
+<button class="tb" style="border-color:#10b981;color:#6ee7b7" onclick="pCmd('SAVE')">💾 SAVE &<br>REBOOT</button>
+</div>
+</div>
+
+<div class="box">
+<div class="tit"><span>💾 EMMC HEALTH & SEALING</span><span>NAND / EMMC</span></div>
+<div class="g4">
+<button class="tb" style="border-color:#10b981;color:#6ee7b7" onclick="tx('mmc extcsd read /dev/block/mmcblk0')">❤ eMMC<br>HEALTH</button>
+<button class="tb" style="border-color:#ef4444;color:#fca5a5" onclick="tx('mmc writeprotect boot set')">🔒 eMMC<br>SEALING</button>
