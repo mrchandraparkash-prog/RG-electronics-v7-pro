@@ -1,20 +1,2 @@
-<?xml version='1.0' encoding='utf-8'?>
-<widget id="com.radhegovind.tvrepairpro" version="7.0.0" xmlns="http://w3.org" xmlns:android="http://android.com">
-    <name>RG Electronics Pro</name>
-    <description>LED TV Repair Pro Suite</description>
-    <content src="index.html" />
-    <allow-intent href="http://*/*" />
-    <allow-intent href="https://*/*" />
-    <platform name="android">
-        <preference name="AndroidTargetSdkVersion" value="33" />
-        <config-file target="AndroidManifest.xml" parent="/*">
-            <uses-permission android:name="android.permission.BLUETOOTH" />
-            <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
-            <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
-            <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
-            <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-            <uses-feature android:name="android.hardware.usb.host" />
-        </config-file>
-    </platform>
-</widget>
+<uses-feature android:name="android.hardware.usb.host" android:required="true" />
 
